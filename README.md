@@ -1,0 +1,70 @@
+# BSP 开发课程
+
+从寄存器开始，亲手写一个完整的板级支持包（BSP）。
+阶段一理解"机器"（STM32 裸机），阶段二理解"操作系统"（ARM Linux）。
+
+> 📒 详细笔记在 `docs/`：`docs/day01-notes.md`（环境/ST-Link 驱动攻防战/第 1-2 课知识点/命令速查）
+
+## 学习路线
+
+### 阶段一：STM32 裸机 BSP
+
+平台：**正点原子 STM32F103ZET6**（高密度，512KB Flash / 64KB RAM，实测 LED0=PB5 红、LED1=PE5 绿，低电平点亮）
+
+- [x] **01-minimal** 最小工程：启动文件、链接脚本、上电到 main 全过程、寄存器点灯（LED 扫描版）
+- [x] **02-gpio** GPIO 寄存器详解，BSP 分层驱动（stm32f103.h / gpio.c / led.c / board.h），红绿交替闪
+- [ ] 03-clock：时钟树 RCC，HSE/PLL 跑满 72MHz
+- [ ] 04-uart：USART 驱动，自己实现 printf
+- [ ] 05-interrupt：NVIC / EXTI 中断体系
+- [ ] 06-systick：SysTick 与时间管理
+- [ ] 07-arch：BSP 分层架构（chip 层 / board 层 / 抽象接口）
+
+### 阶段二：ARM Linux BSP
+
+- [ ] 08-boot-flow：Linux 启动全景：BootROM → SPL → U-Boot → Kernel → RootFS
+- [ ] 09-uboot：U-Boot 原理与移植
+- [ ] 10-device-tree：设备树
+- [ ] 11-kernel：内核移植与 platform 驱动
+- [ ] 12-buildroot：Buildroot 构建根文件系统
+
+## 环境搭建（Windows）
+
+1. **ARM 交叉编译工具链**（必装）
+   下载 Arm GNU Toolchain（arm-none-eabi）：
+   https://developer.arm.com/downloads/-/gnu-rm
+   选 Windows 版（.exe 安装包或 .zip 均可），安装后把 `<安装目录>/bin` 加入 PATH。
+
+   验证：`arm-none-eabi-gcc --version`
+
+2. **make**（必装）
+   任选其一：
+   - 有 Chocolatey：`choco install make`
+   - 有 MSYS2：`pacman -S make`
+   - 都没有：下节课直接让我帮你装
+
+   验证：`make --version`
+
+3. **烧录 / 运行方式**（第 2 课前准备好其中一种即可）
+   - 有开发板 + ST-Link：装 OpenOCD（`choco install openocd`）
+   - 有开发板没烧录器：USB-TTL 串口模块 + stm32flash（BOOT0 跳高进串口烧录模式）
+   - 没有开发板：QEMU 可以模拟 STM32 跑起来（后面课程给出命令）
+
+## 构建第 1 课
+
+```
+cd bsp-course/stm32/01-minimal
+make
+```
+
+产物：
+- `build/blink.elf` — 带调试信息的 ELF（调试器用）
+- `build/blink.bin` — 纯二进制，烧进 flash 0x08000000 的就是它
+
+`make` 最后打印的 size 三列含义：
+- `text` = flash 占用（代码 + 常量 + .data 初值）
+- `data` = 上电时要从 flash 拷到 RAM 的已初始化变量
+- `bss`  = 上电时清零的 RAM
+
+附加命令：
+- `make disasm` — 生成反汇编清单 build/blink.lst，可以看到 Reset_Handler 的真实机器码
+- `make clean` — 清理（若报错，手动删 build 文件夹即可）
