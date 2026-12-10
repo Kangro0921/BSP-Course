@@ -15,13 +15,13 @@ SIZE    := $(CROSS)size
 
 CPUFLAGS := -mcpu=cortex-m3 -mthumb
 CFLAGS   := $(CPUFLAGS) -std=c99 -O2 -g -Wall -Wextra -Ibsp \
-            -ffunction-sections -fdata-sections -ffreestanding
+            -ffunction-sections -fdata-sections -ffreestanding -fno-builtin -fno-unwind-tables -fno-asynchronous-unwind-tables
 LDFLAGS  := $(CPUFLAGS) -nostartfiles -nostdlib \
             -Wl,--gc-sections -Wl,-Map=$(BUILD)/$(TARGET).map \
             -T stm32f103.ld
 
 SRCS_ASM := startup_stm32f103.s
-SRCS_C   := main.c bsp/gpio.c bsp/led.c bsp/rcc.c
+SRCS_C   := main.c bsp/gpio.c bsp/led.c bsp/rcc.c bsp/uart.c
 VPATH    := bsp          # 让模式规则能在 bsp/ 里找到 gpio.c/led.c
 OBJS     := $(addprefix $(BUILD)/,$(SRCS_ASM:.s=.o) $(notdir $(SRCS_C:.c=.o)))
 
