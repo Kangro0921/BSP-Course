@@ -27,6 +27,10 @@
 - [ ] 11-kernel：内核移植与 platform 驱动
 - [ ] 12-buildroot：Buildroot 构建根文件系统
 
+## 深造路线
+
+毕业后去哪？见 **`docs/roadmap.md`** —— 阶段二（Linux BSP）细化 + RTOS / 驱动 / 应用纵深三条分支 + 节奏与自检表。
+
 ## 环境搭建（Windows）
 
 1. **ARM 交叉编译工具链**（必装）
