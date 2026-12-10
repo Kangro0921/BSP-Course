@@ -25,8 +25,16 @@
 
 ## 分步操作（QEMU vexpress 路线）
 
+> 🪟 **纯 Windows 用户（WSL 被管控拦截的机器）走这条**：
+> 完整手册见 `docs/phase2-env-windows.md`，三步脚本：
+> ```bash
+> ./scripts/setup-qemu-win.sh        # ① 装 QEMU+dtc（MSYS2，免管理员）
+> ./scripts/fetch-prebuilt-win.sh    # ② 取现成内核/dtb + Alpine initramfs（免编译）
+> ./scripts/run-win.sh              # ③ 启动！（Git Bash 直接跑）
+> ```
+
 ```bash
-# 前置：linux/README.md 的环境安装完成
+# 前置：linux/README.md 的环境安装完成（WSL2 路线）
 # 1. 取最小套件（内核+dtb+根文件系统：BusyBox 制作的 initramfs）
 ./scripts/fetch-minimal.sh        # 下载/构建四件套
 

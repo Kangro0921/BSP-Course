@@ -13,7 +13,13 @@
 | 11 | 内核启动 + 第一个字符驱动 | -kernel 启动 + insmod | NFS 根文件系统 |
 | 12 | Buildroot 一键构建整套系统 | qemu_x86/versatile 配方 | 自定义板级 defconfig |
 
-## 环境安装（跑第 8 课前完成，对 Claude 说"装阶段二环境"即可代装）
+## 环境安装（跑第 8 课前完成）
+
+> 🪟 **WSL 被安全软件拦截（"403 已禁止"）的机器 → 纯 Windows 路线**：
+> 见 `docs/phase2-env-windows.md` 完整手册（QEMU Windows 版 + 免编译产物 + Git Bash 三步脚本）。
+> 第 8/10 课全程可跑；第 9/12 课的"编译大件"环节届时再解决编译环境（三个选择见手册第三部分）。
+
+对 Claude 说"装阶段二环境"即可代装（WSL2 路线）：
 
 1. **WSL2 + Ubuntu 22.04**（Linux BSP 的主场）
    ```powershell
