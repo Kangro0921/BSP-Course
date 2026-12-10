@@ -172,4 +172,10 @@ typedef struct {
 #define IRQ_EXTI3         9
 #define IRQ_EXTI4         10           /* EXTI 线 4（KEY0 备用）       */
 
+/* ---- SysTick->CTRL 位定义（第 6 课）---- */
+#define SYSTICK_CTRL_ENABLE     (1UL << 0)   /* 计数器启动            */
+#define SYSTICK_CTRL_TICKINT    (1UL << 1)   /* 归零触发中断          */
+#define SYSTICK_CTRL_CLKSOURCE  (1UL << 2)   /* 1 = HCLK；0 = HCLK/8  */
+#define SYSTICK_CTRL_COUNTFLAG  (1UL << 16)  /* 计到 0 的标志（读自动清）*/
+
 #endif /* STM32F103_H */
