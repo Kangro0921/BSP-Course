@@ -13,7 +13,7 @@
 
 - [x] **01-minimal** 最小工程：启动文件、链接脚本、上电到 main 全过程、寄存器点灯（LED 扫描版）
 - [x] **02-gpio** GPIO 寄存器详解，BSP 分层驱动（stm32f103.h / gpio.c / led.c / board.h），红绿交替闪
-- [ ] 03-clock：时钟树 RCC，HSE/PLL 跑满 72MHz
+- [x] **03-clock** 时钟树 RCC：HSE×9 超频 72MHz，含 8M/72M 对照实验
 - [ ] 04-uart：USART 驱动，自己实现 printf
 - [ ] 05-interrupt：NVIC / EXTI 中断体系
 - [ ] 06-systick：SysTick 与时间管理
