@@ -3,7 +3,7 @@
 从寄存器开始，亲手写一个完整的板级支持包（BSP）。
 阶段一理解"机器"（STM32 裸机），阶段二理解"操作系统"（ARM Linux）。
 
-> 📒 详细笔记在 `docs/`：`docs/day01-notes.md`（第 1-2 课）+ `docs/day02-notes.md`（第 3~7 课图解笔记，含全部思考题答案）
+> 📒 详细笔记在 `docs/`：`docs/day01-notes.md`（第 1-2 课）+ `docs/day02-notes.md`（第 3~7 课图解笔记，含全部思考题答案）+ `docs/pointer-notes.md`（裸机 C 指针写法全图解）
 
 ## 学习路线
 
@@ -31,44 +31,40 @@
 
 毕业后去哪？见 **`docs/roadmap.md`** —— 阶段二（Linux BSP）细化 + RTOS / 驱动 / 应用纵深三条分支 + 节奏与自检表。
 
-## 环境搭建（Windows）
+## 环境档案（已全部就绪，2026-12-09/10 安装并实测）
 
-1. **ARM 交叉编译工具链**（必装）
-   下载 Arm GNU Toolchain（arm-none-eabi）：
-   https://developer.arm.com/downloads/-/gnu-rm
-   选 Windows 版（.exe 安装包或 .zip 均可），安装后把 `<安装目录>/bin` 加入 PATH。
+| 组件 | 位置 | 状态 |
+|---|---|---|
+| arm-none-eabi-gcc 15.3.Rel1 | `D:\Coding\arm-gnu-toolchain\bin` | ✅ 在用户 PATH |
+| GNU Make 4.4.1 | `D:\Coding\mingw64\bin\make.exe` | ✅ 在 PATH |
+| OpenOCD 0.12.0 | `D:\Coding\openocd\bin` | ✅ 在用户 PATH |
+| ST-Link/V2 驱动 | 自签 WinUSB 方案（见 day01-notes §2）| ✅ 设备 Status OK |
+| gh CLI 2.106.1 | `D:\Coding\gh-cli\bin` | ✅ 备用 |
 
-   验证：`arm-none-eabi-gcc --version`
+**硬件档案**见 `docs/00-prerequisites.md` 顶部（板卡/LED/按键/蜂鸣器/串口/烧录器全锁定）。
 
-2. **make**（必装）
-   任选其一：
-   - 有 Chocolatey：`choco install make`
-   - 有 MSYS2：`pacman -S make`
-   - 都没有：下节课直接让我帮你装
+## 标准工作流（任何一课通用）
 
-   验证：`make --version`
+```bash
+# 1. 编译（在对应课程目录）
+make                                    # 产物 build/blink.elf + .bin，末尾打印 size
+make disasm                             # 反汇编清单 build/blink.lst
+make clean                              # 清理（报错就直接删 build 文件夹）
 
-3. **烧录 / 运行方式**（第 2 课前准备好其中一种即可）
-   - 有开发板 + ST-Link：装 OpenOCD（`choco install openocd`）
-   - 有开发板没烧录器：USB-TTL 串口模块 + stm32flash（BOOT0 跳高进串口烧录模式）
-   - 没有开发板：QEMU 可以模拟 STM32 跑起来（后面课程给出命令）
+# 2. 烧录（用 ELF；烧 .bin 必须显式加 0x08000000 地址！）
+D:/Coding/openocd/bin/openocd.exe \
+  -s "D:/Coding/openocd/share/openocd/scripts" \
+  -f interface/stlink.cfg -f target/stm32f1x.cfg \
+  -c "program build/blink.elf verify reset exit"
 
-## 构建第 1 课
-
+# 3. 串口验证（04 课起）：板载 USB_232 口 → COMx → 115200-8-N-1 无流控
 ```
-cd bsp-course/stm32/01-minimal
-make
-```
 
-产物：
-- `build/blink.elf` — 带调试信息的 ELF（调试器用）
-- `build/blink.bin` — 纯二进制，烧进 flash 0x08000000 的就是它
+`make` 最后的 size 三列：`text`=flash 占用（代码+常量+.data 初值）、
+`data`=上电要从 flash 拷到 RAM 的已初始化变量、`bss`=上电清零的 RAM。
 
-`make` 最后打印的 size 三列含义：
-- `text` = flash 占用（代码 + 常量 + .data 初值）
-- `data` = 上电时要从 flash 拷到 RAM 的已初始化变量
-- `bss`  = 上电时清零的 RAM
+## Git 分支约定
 
-附加命令：
-- `make disasm` — 生成反汇编清单 build/blink.lst，可以看到 Reset_Handler 的真实机器码
-- `make clean` — 清理（若报错，手动删 build 文件夹即可）
+- `main` — 发布线（阶段一第 1-2 课验收版）
+- `dev` — 实验线（第 3~7 课 + 全部文档，日常开发在这里）
+- 合并发布：`git checkout main && git merge dev && git push`

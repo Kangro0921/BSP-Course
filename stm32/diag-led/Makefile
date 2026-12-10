@@ -18,7 +18,7 @@ SIZE    := $(CROSS)size
 
 CPUFLAGS := -mcpu=cortex-m3 -mthumb
 CFLAGS   := $(CPUFLAGS) -std=c99 -O2 -g -Wall -Wextra \
-            -ffunction-sections -fdata-sections -ffreestanding
+            -ffunction-sections -fdata-sections -ffreestanding -fno-builtin -fno-unwind-tables -fno-asynchronous-unwind-tables
 LDFLAGS  := $(CPUFLAGS) -nostartfiles -nostdlib \
             -Wl,--gc-sections -Wl,-Map=$(BUILD)/$(TARGET).map \
             -T stm32f103.ld
