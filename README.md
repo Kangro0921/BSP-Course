@@ -3,7 +3,7 @@
 从寄存器开始，亲手写一个完整的板级支持包（BSP）。
 阶段一理解"机器"（STM32 裸机），阶段二理解"操作系统"（ARM Linux）。
 
-> 📒 详细笔记在 `docs/`：`docs/day01-notes.md`（环境/ST-Link 驱动攻防战/第 1-2 课知识点/命令速查）
+> 📒 详细笔记在 `docs/`：`docs/day01-notes.md`（第 1-2 课）+ `docs/day02-notes.md`（第 3~7 课图解笔记，含全部思考题答案）
 
 ## 学习路线
 
@@ -14,10 +14,10 @@
 - [x] **01-minimal** 最小工程：启动文件、链接脚本、上电到 main 全过程、寄存器点灯（LED 扫描版）
 - [x] **02-gpio** GPIO 寄存器详解，BSP 分层驱动（stm32f103.h / gpio.c / led.c / board.h），红绿交替闪
 - [x] **03-clock** 时钟树 RCC：HSE×9 超频 72MHz，含 8M/72M 对照实验
-- [ ] 04-uart：USART 驱动，自己实现 printf
-- [ ] 05-interrupt：NVIC / EXTI 中断体系
-- [ ] 06-systick：SysTick 与时间管理
-- [ ] 07-arch：BSP 分层架构（chip 层 / board 层 / 抽象接口）
+- [x] **04-uart** USART1 串口驱动 + 自制迷你 printf
+- [x] **05-interrupt** NVIC/EXTI 外部中断体系（按键翻转 LED，弱符号覆盖实战）
+- [x] **06-systick** SysTick 全局节拍（非阻塞心跳 + 抗回绕 delay_ms）
+- [x] **07-arch** BSP 架构整合·阶段一收官（全模块 + 移植指南）
 
 ### 阶段二：ARM Linux BSP
 
