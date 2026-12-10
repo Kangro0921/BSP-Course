@@ -10,6 +10,7 @@
  *   例：72MHz / 115200 = 625 = 0x271（mantissa=39, fraction=1）
  * ===================================================================== */
 #include "uart.h"
+#include "gpio.h"
 #include "board.h"
 #include "stm32f103.h"
 #include <stdarg.h>
