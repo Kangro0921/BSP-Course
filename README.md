@@ -21,11 +21,11 @@
 
 ### 阶段二：ARM Linux BSP
 
-- [ ] 08-boot-flow：Linux 启动全景：BootROM → SPL → U-Boot → Kernel → RootFS
-- [ ] 09-uboot：U-Boot 原理与移植
-- [ ] 10-device-tree：设备树
-- [ ] 11-kernel：内核移植与 platform 驱动
-- [ ] 12-buildroot：Buildroot 构建根文件系统
+- [ ] **08-boot-flow** Linux 启动全景（[工程骨架已备](linux/08-boot-flow/README.md)，含知识卡片+脚本）
+- [ ] **09-uboot** U-Boot 编译与命令行（[骨架已备](linux/09-uboot/README.md)）
+- [ ] **10-device-tree** 设备树=board.h 终极形态（[骨架已备](linux/10-device-tree/README.md)，含手写 dts 练习）
+- [ ] **11-kernel** 内核+字符/platform 驱动（[骨架已备](linux/11-kernel/README.md)，hello/dt-hello/dt-led 三源码）
+- [ ] **12-buildroot** Buildroot 一键构建（[骨架已备](linux/12-buildroot/README.md)，含自有包模板）
 
 ## 深造路线
 

@@ -1,0 +1,51 @@
+// ============================================================
+// my-leds.dts — 第 10 课手写练习：给自己的板加 LED 节点
+// 教学要点：节点/属性/引用 三件套全用到
+// 对照阶段一的 board.h：#define LED0_PORT GPIOB / LED0_PIN 5
+// ============================================================
+/dts-v1/;
+
+/ {
+    model = "BSP Course Lesson10 Practice Board";
+    compatible = "bspcourse,lesson10";
+
+    /* ---- 平台信息节点（惯例根下先放内存）---- */
+    #address-cells = <1>;
+    #size-cells    = <1>;
+
+    memory@80000000 {
+        device_type = "memory";
+        reg = <0x80000000 0x20000000>;      /* 512MB @ 0x80000000 */
+    };
+
+    /* ---- 练习 1：gpio-leds（第 11 课驱动对接的目标）---- */
+    leds {
+        compatible = "gpio-leds";
+
+        led-red {
+            label = "red";
+            /* 引用 gpio 控制器节点，指明引脚号和有效极性
+             * GPIO_ACTIVE_LOW —— 和 board.h 的 LED0_ACTIVE_LOW 1 一脉相承 */
+            gpios = <&gpio2 5 GPIO_ACTIVE_LOW>;
+            default-state = "off";
+        };
+
+        led-green {
+            label = "green";
+            gpios = <&gpio5 5 GPIO_ACTIVE_LOW>;
+            default-state = "off";
+        };
+    };
+
+    /* ---- 练习 2：自定义 platform 设备（第 11 课 hello 驱动的钥匙）---- */
+    bsp-hello@0 {
+        compatible = "bspcourse,hello";
+        reg = <0 0>;                         /* 无真实寄存器，占位 */
+        message = "hello from device tree!"; /* 任意属性：驱动里读出来 */
+        count = <42>;                        /* 32 位整数属性 */
+    };
+};
+
+/* ---- gpio 控制器节点（真机它们定义在 .dtsi 里，这里教学演示手写）---- */
+&gpio2 { };   /* vexpress 上这些 label 已存在；本文件可独立编译用于练习 */
+&gpio5 { };

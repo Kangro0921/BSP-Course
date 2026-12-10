@@ -1,0 +1,6 @@
+config BR2_PACKAGE_BSP_HELLO
+	bool "bsp-hello"
+	help
+	  BSP 课程第 12 课示范包：把课程应用编进 Buildroot 根文件系统。
+	  选中后 /usr/bin/bsp-hello 会出现在产出的 rootfs 里。
+	  它是"加自有应用包"的最小模板：源码 + Config.in + bsp-hello.mk 三件套。
